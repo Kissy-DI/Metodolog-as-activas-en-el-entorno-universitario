@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Metodologías Activas en un entorno universitario</title>
+<meta name="claude:search" content="Escape room educativo de tres salas para docentes universitarios sobre metodologías activas (ABP, ABI, A+S, COIL, aula invertida y aprendizaje cooperativo) y su configuración en el aula virtual Canvas. Quien juega diagnostica problemas de aula, arma kits de herramientas y resuelve casos para desbloquear su curso. Interfaz azul y verde sobre blanco, sin cronómetro y con retroalimentación por consecuencias y pistas.">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0a1426);--ink:light-dark(#0d1b2e,#e8eef7);--soft:light-dark(#5a6779,#a9b6c8);--blue:light-dark(#0a3c78,#5d9be6);--blueF:light-dark(#0a3c78,#0f2b52);--green:light-dark(#00875a,#3ccf91);--greenS:light-dark(#e3f5ec,#103626);--panel:light-dark(#f3f6fa,#13213a);--line:light-dark(#d5dde8,#2a3a57);--bad:light-dark(#b42318,#ff8a80);--badS:light-dark(#fdecea,#3a1717)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:17px/1.55 Aptos,"Segoe UI",system-ui,-apple-system,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(24px,4vw,56px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1100px;margin:0 auto}
+header.top{background:var(--blueF);color:#fff}
+header.top .wrap{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between}
+header.top b{font-size:18px}
+ol.steps{display:flex;flex-wrap:wrap;gap:6px;list-style:none;margin:0;padding:0}
+ol.steps li{padding:4px 12px;border-radius:99px;border:1px solid #ffffff55;font-size:14px;color:#ffffffcc}
+ol.steps li.on{background:#fff;color:#0a3c78;font-weight:700}
+ol.steps li.done{background:#00875a;border-color:#00875a;color:#fff}
+h1{font-size:clamp(32px,5vw,50px);line-height:1.05;margin:0 0 14px;color:var(--blue)}
+h2{font-size:clamp(24px,3vw,32px);line-height:1.15;margin:0 0 10px;color:var(--blue)}
+h3{font-size:19px;margin:0 0 8px}
+p{max-width:70ch}
+.hero{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(20px,4vw,48px);align-items:center}
+@media(max-width:760px){.hero{grid-template-columns:minmax(0,1fr)}}
+.hero svg{width:100%;height:auto;display:block}
+.lead{font-size:19px}
+.box{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:clamp(16px,2.5vw,24px);margin-block:16px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),1fr));gap:16px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:18px;display:flex;flex-direction:column;gap:10px}
+.card.ok{background:var(--greenS);border-color:var(--green)}
+.tag{font-size:14px;font-weight:700;color:var(--green)}
+.letter{display:inline-grid;place-items:center;width:44px;height:44px;border-radius:10px;background:var(--green);color:#fff;font-weight:800;font-size:22px}
+button,.btn{font:inherit;font-weight:700;min-height:44px;padding:8px 18px;border-radius:10px;border:2px solid var(--blue);background:var(--blue);color:light-dark(#fff,#071326);cursor:pointer}
+button.alt{background:transparent;color:var(--blue)}
+button:disabled{opacity:.45;cursor:not-allowed}
+button:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-visible,summary:focus-visible{outline:3px solid var(--green);outline-offset:2px}
+select,input[type=text],textarea{font:inherit;font-size:16px;min-height:44px;width:100%;padding:8px 10px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink)}
+textarea{min-height:120px}
+label{font-weight:600}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+fieldset{border:0;margin:0;padding:0}
+legend{font-weight:700;margin-bottom:8px}
+.opt{display:flex;gap:10px;align-items:flex-start;padding:10px 12px;border:1px solid var(--line);border-radius:10px;margin-bottom:8px;background:var(--bg);cursor:pointer}
+.opt input{width:22px;height:22px;margin-top:3px;flex:none}
+.fb{border-radius:10px;padding:12px 14px}
+.fb.good{background:var(--greenS);border:1px solid var(--green)}
+.fb.bad{background:var(--badS);border:1px solid var(--bad)}
+.fb strong{display:block}
+.phase{display:grid;grid-template-columns:7.5em minmax(0,1fr);gap:8px;align-items:center;margin-bottom:8px}
+@media(max-width:480px){.phase{grid-template-columns:minmax(0,1fr)}}
+.narr{border-inline-start:4px solid var(--green);padding-inline-start:14px;font-size:18px;font-style:italic}
+details.bag{margin-top:28px;border:1px solid var(--line);border-radius:14px;background:var(--panel)}
+details.bag summary{cursor:pointer;padding:14px 18px;font-weight:700;min-height:44px}
+details.bag .in{padding:0 18px 18px}
+.idea{border-top:1px solid var(--line);padding-top:12px;margin-top:12px}
+.idea p{margin:4px 0}
+.small{font-size:14px;color:var(--soft)}
+table{border-collapse:collapse;width:100%}
+th,td{text-align:start;padding:8px;border-bottom:1px solid var(--line);vertical-align:top}
+.scroll{overflow-x:auto}
+.done-hero{background:var(--green);color:#fff}
+.done-hero h1{color:#fff}
+@media(prefers-reduced-motion:no-preference){.card,.fb{transition:background .2s}}
+@media(max-width:600px){table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;font-weight:700}}
+</style>
+</head>
+<body>
+<header class="top band" style="padding-block:14px">
+  <div class="wrap">
+    <b>Escape room · Formación docente CANVAS-UTEM</b>
+    <nav aria-label="Progreso"><ol class="steps" id="steps"></ol></nav>
+  </div>
+</header>
+<main id="main" class="band" tabindex="-1"><div class="wrap"><h1>Metodologías Activas en un entorno universitario</h1><p>Cargando el escape room…</p></div></main>
+<div id="live" class="small" aria-live="polite" style="position:absolute;left:-9999px"></div>
+<footer class="band small" style="padding-block:20px;border-top:1px solid var(--line)">
+  <div class="wrap">Contenidos basados en los apuntes del Equipo de Asesoría Tecno-Pedagógica DTEAC, UTEM (2026). Casos e ilustración creados con apoyo de IA (Claude). Licencia CC BY. Autora del recurso: Kissy González.</div>
+</footer>
+<script>
+{
+const M=['ABP','ABI','A+S','COIL','Aula invertida','Aprendizaje cooperativo'];
+const IDEAS=[
+ {m:'ABP',t:'Aprendizaje basado en problemas o proyectos',d:'El estudiantado resuelve un problema complejo y auténtico del ámbito profesional, en fases: planteamiento, indagación colaborativa, y presentación y evaluación.',e:'Ingeniería en Construcción: los equipos diagnostican daños en viviendas sociales de la Región Metropolitana y proponen un plan de reparación sísmica en tres hitos.',c:'Página con la guía y la rúbrica, Foros de grupo por hito, Tarea grupal por hitos con SpeedGrader, Revisión entre pares.'},
+ {m:'ABI',t:'Aprendizaje basado en investigación',d:'El estudiantado recorre el ciclo investigativo (pregunta, marco, datos, conclusiones) con tutoría docente.',e:'Bibliotecología: investigan cómo cambió el uso de las bibliotecas públicas de Santiago después de la pandemia, con encuestas y datos de préstamo.',c:'Tarea en formato portafolio: una tarea por hito (formulación, diseño metodológico, análisis, informe final).'},
+ {m:'A+S',t:'Aprendizaje más servicio',d:'Se aprende contenido disciplinar prestando un servicio de calidad a una necesidad real de la comunidad, con reflexión crítica continua. No es voluntariado ni práctica.',e:'Derecho: talleres de orientación sobre la Ley 19.496 del consumidor para una junta de vecinos con problemas de cobros.',c:'Página con la ficha de la comunidad, Tarea grupal por hitos, Foro de reflexión tipo bitácora, Tarea final con rúbrica y revisión entre pares.'},
+ {m:'COIL',t:'Aprendizaje colaborativo internacional en línea',d:'Cursos paralelos de universidades de distintos países trabajan en un proyecto común en línea. Internacionalización en casa, sin movilidad física.',e:'Ingeniería Industrial con una universidad colombiana: plan de gestión de envases comparando la Ley REP chilena con la normativa colombiana.',c:'Página de bienvenida con horarios, Foro de presentación, Grupos mixtos con foros de grupo, Tarea grupal con rúbrica y revisión entre pares.'},
+ {m:'Aula invertida',t:'Aula invertida',d:'La teoría se revisa antes, de forma autónoma; la clase se usa para aplicar y resolver problemas con guía docente.',e:'Cálculo I del plan común: cápsula de 8 minutos sobre derivadas antes de clase y la sesión dedicada a ejercicios guiados.',c:'Página con cápsula, Examen de verificación con intentos múltiples y analítica, Foro de dudas previas, Tarea en clase.'},
+ {m:'Aprendizaje cooperativo',t:'Aprendizaje cooperativo',d:'Grupos pequeños trabajan coordinados hacia una meta común, con interdependencia positiva y responsabilidad individual y grupal.',e:'Física I del plan común: en el laboratorio cada integrante asume un rol (medición, cálculo, análisis de error, redacción).',c:'Grupos con roles, Foro de grupo, Tarea grupal con rúbrica, Revisión entre pares para coevaluar el aporte.'}
+];
+const S1=[
+ {k:'Cálculo I · plan común de Matemática',p:'Paso toda la clase explicando derivadas y no queda tiempo para ejercitar. Los estudiantes no revisan el material que subo a CANVAS.',a:'Aula invertida',l:'A',ok:'Mover la teoría antes de la clase libera la sesión para practicar con tu guía.',bad:{'ABP':'Diste un proyecto complejo a estudiantes que aún no manejan la base: el curso se frustró y la reprobación subió.'},h:'El problema no es la falta de un desafío, sino cómo se usa el tiempo de clase. ¿Qué metodología cambia el orden entre teoría y práctica?'},
+ {k:'Física I · plan común de Física',p:'En los laboratorios trabajan en grupo, pero el informe siempre lo hace una sola persona y los demás solo firman.',a:'Aprendizaje cooperativo',l:'C',ok:'Los roles definidos y la interdependencia positiva hacen que cada integrante sea necesario.',bad:{'ABP':'Cambiaste el tipo de tarea, pero el grupo siguió funcionando igual: una persona hizo todo el proyecto.'},h:'El desafío ya existe; lo que falla es cómo se reparte el trabajo. Busca la metodología basada en responsabilidad individual y grupal.'},
+ {k:'Ingeniería en Construcción',p:'Mis estudiantes aprueban las pruebas de cálculo estructural, pero en su práctica no saben enfrentar un problema real de obra.',a:'ABP',l:'T',ok:'Un problema auténtico del ejercicio profesional obliga a integrar y aplicar lo aprendido.',bad:{'ABI':'Tus estudiantes escribieron un buen informe de investigación sobre fallas estructurales, pero siguieron sin resolver un caso de obra.'},h:'Se necesita aplicar conocimientos a una situación profesional compleja y entregar una solución. ¿Qué metodología se organiza en torno a un problema o reto?'},
+ {k:'Ingeniería Industrial',p:'La carrera quiere que los estudiantes desarrollen competencias interculturales, pero casi nadie puede costear un intercambio.',a:'COIL',l:'I',ok:'COIL internacionaliza en casa, mediante colaboración virtual con otra universidad.',bad:{'A+S':'Hiciste un proyecto valioso con la comunidad local, pero no hubo ningún contacto internacional.'},h:'La clave está en «intercultural» y «sin viajar». ¿Qué metodología conecta cursos de distintos países en línea?'},
+ {k:'Derecho',p:'La escuela quiere fortalecer la vinculación con el medio y que los estudiantes apliquen el derecho del consumidor a necesidades reales de vecinos.',a:'A+S',l:'V',ok:'A+S une el aprendizaje disciplinar con un servicio de calidad a una necesidad real de la comunidad.',bad:{'ABP':'Los estudiantes resolvieron un caso ficticio muy bien, pero ningún vecino recibió ayuda: no hubo vinculación con el medio.'},h:'Hay una comunidad real que debe beneficiarse. ¿Qué metodología exige equilibrar la intención pedagógica con la solidaria?'},
+ {k:'Bibliotecología',p:'En el seminario de título, mis estudiantes no saben formular una pregunta de investigación ni analizar datos de usuarios.',a:'ABI',l:'A',ok:'ABI hace que el estudiante recorra el ciclo investigativo con tu tutoría.',bad:{'Aula invertida':'Los estudiantes vieron cápsulas sobre metodología de la investigación, pero nunca investigaron por su cuenta.'},h:'Se trata de aprender a investigar investigando. ¿Qué metodología pone al estudiante en el rol de investigador?'}
+];
+const S2=[
+ {m:'Aula invertida',k:'Cálculo I',ph:['Antes de clase','Verificación','Dudas','En clase'],a:['Página con cápsula de video y lectura breve','Examen de verificación con intentos múltiples y analítica','Foro de dudas previas','Tarea de trabajo en clase con revisión entre pares y rúbrica'],x:['Examen de verificación con 1 intento y nota sumativa'],cx:'Con un solo intento calificado, los estudiantes se angustiaron, copiaron respuestas y la analítica no mostró sus dudas reales.',h:'La verificación previa es formativa: debe permitir equivocarse sin presión y mostrarte qué temas priorizar en clase.'},
+ {m:'Aprendizaje cooperativo',k:'Física I',ph:['Organizar','Coordinar','Entregar','Coevaluar'],a:['Grupos de 4 con roles asignados (medición, cálculo, análisis de error, redacción)','Foro de grupo para coordinar el trabajo','Tarea grupal del informe con rúbrica','Revisión entre pares para coevaluar el aporte de cada integrante'],x:['Grupos libres sin roles'],cx:'El informe llegó completo, pero no hubo forma de saber quién aportó: volvió a trabajar una sola persona.',h:'La cooperación necesita interdependencia y responsabilidad individual. ¿Qué configuración hace visible el aporte de cada integrante?'},
+ {m:'ABP',k:'Ingeniería en Construcción',ph:['Lanzamiento','Seguimiento','Entregas','Cierre'],a:['Página con la guía del proyecto, el problema y la rúbrica','Foros de grupo por hito para consultas','Tarea grupal por hitos (diagnóstico, propuesta, producto final) con SpeedGrader','Revisión entre pares del producto final'],x:['Una sola Tarea final en la semana 16'],cx:'Recibiste los proyectos en la semana 16: ya no había tiempo para corregir errores de diseño y varios equipos reprobaron.',h:'El ABP se acompaña con andamiaje y retroalimentación en hitos clave. ¿Cómo dividirías la entrega?'},
+ {m:'COIL',k:'Ingeniería Industrial',ph:['Bienvenida','Socializar','Colaborar','Cierre'],a:['Página de bienvenida con normas, diferencia horaria y cronograma compartido','Foro de presentación para conocerse entre universidades','Grupos mixtos binacionales con foros de grupo','Tarea grupal con rúbrica y revisión entre pares'],x:['Grupos formados solo con estudiantes de la misma universidad'],cx:'Cada universidad trabajó por su cuenta y solo se juntaron para presentar: no hubo colaboración intercultural.',h:'El corazón del COIL son los equipos con integrantes de ambos países. Revisa cómo configuraste los grupos.'},
+ {m:'A+S',k:'Derecho',ph:['Diagnóstico','Ejecución','Reflexión','Cierre'],a:['Página con la ficha de la comunidad, lineamientos éticos y rúbrica','Tarea grupal por hitos (diagnóstico participativo, plan de talleres, reporte de terreno)','Foro de reflexión tipo bitácora sobre la experiencia','Tarea final con rúbrica y revisión entre pares'],x:['Foro general de avisos, sin espacio de reflexión'],cx:'Los talleres se hicieron, pero los estudiantes no relacionaron la experiencia con la Ley 19.496 ni con su rol ciudadano: quedó como voluntariado.',h:'El A+S exige reflexión crítica continua sobre la práctica. ¿Dónde la registran tus estudiantes?'},
+ {m:'ABI',k:'Bibliotecología',ph:['Hito 1','Hito 2','Hito 3','Hito 4'],a:['Tarea: pregunta de investigación e hipótesis','Tarea: marco conceptual y diseño metodológico','Tarea: procesamiento y análisis de datos','Tarea: informe final con reflexión metacognitiva'],x:['Tarea: entrega única del informe completo al final del semestre'],cx:'Recibiste solo el informe final: no quedó registro del proceso investigativo ni pudiste retroalimentar cada fase a tiempo.',h:'La investigación avanza por hitos que deben quedar registrados. ¿Qué herramienta funciona como portafolio?'}
+];
+const S3=[
+ {t:'Caso 1: Derecho vespertino',q:'Tengo un curso vespertino de Derecho Civil con 60 estudiantes; la mayoría trabaja de día. La clase es de 19:00 a 20:30 y apenas alcanzo a exponer la materia. Quiero que analicen casos en clase, pero llegan cansados y sin haber leído.',
+  d:[{q:'¿Qué metodología recomiendas?',o:['A+S','Aula invertida','ABI','COIL'],a:1,bad:{0:'Pediste trabajo en terreno a estudiantes que trabajan de día: la asistencia cayó a la mitad.',2:'Un ciclo investigativo completo no cabía en el tiempo disponible y la materia quedó sin cubrir.',3:'No había socio internacional ni tiempo para coordinarlo: el proyecto nunca partió.'},h:'La restricción es el tiempo de clase y el perfil de estudiantes que trabajan. ¿Qué metodología aprovecha el tiempo autónomo y flexible?',ok:'El tiempo autónomo y flexible se adapta a estudiantes que trabajan, y la clase queda para analizar casos.'},
+     {q:'¿Cómo la configuras en CANVAS-UTEM?',o:['Página con lecturas extensas, Examen de 1 intento con nota, Foro de avisos y clase expositiva de repaso','Página con cápsulas breves para el celular, Examen con intentos múltiples, Foro de dudas y análisis de casos en clase','Página con bibliografía, Tarea en formato portafolio de 4 hitos, Foro de debate semanal y clase expositiva'],a:1,bad:{0:'Con lecturas de 40 páginas y una nota en juego, solo el 20% revisó el material y la clase volvió a ser expositiva.',2:'El portafolio sumó carga de trabajo a estudiantes que trabajan y la clase siguió siendo expositiva.'},h:'Piensa en un estudiante que revisa el material en el transporte de regreso. ¿Qué formato y qué configuración le sirven?',ok:'Cápsulas breves y una verificación formativa hacen realista la preparación previa.'}]},
+ {t:'Caso 2: Bibliotecología con una universidad de Lima',q:'Tenemos un convenio con una universidad de Lima. Ambas escuelas quieren que los estudiantes comparen prácticas de fomento lector en bibliotecas públicas de los dos países durante un semestre. Hay una diferencia horaria de una a dos horas, según la época del año.',
+  d:[{q:'¿Qué metodología recomiendas?',o:['COIL','Aula invertida','Aprendizaje cooperativo','ABI'],a:0,bad:{1:'Los estudiantes llegaron preparados a clase, pero el convenio no se usó.',2:'Los grupos funcionaron bien, pero todos eran de la misma universidad: no hubo intercambio intercultural.',3:'La investigación fue buena, pero el convenio no se usó y no hubo intercambio intercultural.'},h:'Hay un socio internacional y un proyecto compartido. ¿Qué metodología está diseñada para eso?',ok:'COIL aprovecha el convenio. El proyecto común puede tener además un enfoque investigativo.'},
+     {q:'¿Cómo la configuras en CANVAS-UTEM?',o:['Página de bienvenida con horario de ambos países, Foro de presentación, Grupos mixtos y Tarea grupal con revisión entre pares','Página de bienvenida con el programa del curso, Foro general para todo el curso, Tarea individual y Examen final común','Página de bienvenida con horario de ambos países, Grupos separados por universidad, Tarea grupal y presentación final conjunta'],a:0,bad:{1:'El foro se llenó de mensajes sueltos, nadie supo con quién trabajar y cada estudiante entregó por separado: no hubo colaboración binacional.',2:'Cada país investigó su propia realidad y solo se vieron en la presentación final: no compararon ni co-construyeron.'},h:'Para que comparen de verdad, cada equipo necesita integrantes de ambos países y un espacio propio de coordinación asincrónica.',ok:'Equipos binacionales con espacio propio permiten comparar y co-construir.'}]},
+ {t:'Caso 3: Física intensiva de 8 semanas',q:'Me tocó un módulo intensivo de Física de solo 8 semanas para primer año, con 3 secciones de 40 estudiantes. Hay mucha deserción en primer año y los estudiantes casi no se conocen. Los laboratorios son obligatorios.',
+  d:[{q:'¿Qué metodología recomiendas?',o:['ABP','Aprendizaje cooperativo','A+S','ABI'],a:1,bad:{0:'Planificaste un ABP de tres hitos: los hitos no alcanzaron en 8 semanas y el último entregable llegó después del cierre del módulo.',2:'No hubo tiempo para coordinar con un socio comunitario.',3:'Formular, investigar y analizar no cupo en 8 semanas para estudiantes de primer año.'},h:'Primer año, poco tiempo y estudiantes que no se conocen: ¿qué metodología construye equipo y responsabilidad compartida en cada laboratorio?',ok:'El trabajo cooperativo crea vínculos y responsabilidad compartida desde el primer laboratorio. Un ABP con hitos de 2 semanas también podría funcionar.'},
+     {q:'¿Cómo la configuras en CANVAS-UTEM?',o:['Página con la guía de laboratorio, Foro general de consultas, Tarea individual por laboratorio y Examen semanal','Grupos libres elegidos por afinidad, Foro de grupo, Tarea grupal con rúbrica y Examen final individual','Grupos de 4 con roles rotativos, Foro de grupo, Tarea grupal con rúbrica y Revisión entre pares'],a:2,bad:{0:'Cada estudiante trabajó solo, nadie se conoció y la deserción siguió igual.',1:'Los grupos se armaron por afinidad, algunos estudiantes quedaron solos y, sin roles ni coevaluación, una persona hizo todo el informe.'},h:'Los roles rotativos aseguran que todos pasen por cada función, y la coevaluación hace visible el aporte individual.',ok:'Roles rotativos y coevaluación aseguran participación de todos.'}]}
+];
+const ACT=['Casi todos','La mitad','Muy pocos','No lo sé'];
+const SCREENS=['intro','s1','s2','s3','fin'];
+const NAMES=['Inicio','Sala 1','Sala 2','Sala 3','Curso publicado'];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]);
+const shuffle=(a,seed)=>{const r=a.slice();let x=seed*9301+49297;for(let i=r.length-1;i>0;i--){x=(x*9301+49297)%233280;const j=Math.floor(x/233280*(i+1));[r[i],r[j]]=[r[j],r[i]]}return r};
+const fresh=()=>({screen:'intro',act:null,s1:S1.map(()=>({v:'',ok:false,tries:0,fb:null})),code:'',codeOk:false,codeFb:'',s2:S2.map(()=>({v:['','','',''],ok:false,tries:0,fb:null})),s3:S3.map(()=>({step:0,v:[null,null],tries:[0,0],fb:[null,null],ok:[false,false]})),transfer:''});
+let st;
+const hot=window.claude?.hot;
+const main=document.getElementById('main');
+const live=document.getElementById('live');
+const say=t=>{live.textContent='';setTimeout(()=>live.textContent=t,30)};
+
+function fbHtml(f){if(!f)return'';return f.good?`<div class="fb good" role="status"><strong>¡Correcto!</strong>${esc(f.t)}</div>`:`<div class="fb bad" role="status"><strong>Consecuencia en el aula</strong>${esc(f.c)}<strong style="margin-top:8px">Pista</strong>${esc(f.h)}<div class="small" style="margin-top:6px">Puedes intentarlo de nuevo, sin penalización.</div></div>`}
+function bag(){return`<details class="bag"><summary>Mochila de pistas: las 6 metodologías</summary><div class="in">${IDEAS.map(i=>`<div class="idea"><h3>${esc(i.t)}</h3><p>${esc(i.d)}</p></div>`).join('')}</div></details>`}
+
+const door=`<svg viewBox="0 0 400 330" role="img" aria-label="Ilustración: la puerta de un aula con un candado de código y la pantalla de un curso de CANVAS bloqueado">
+<rect x="0" y="270" width="400" height="60" fill="#e3f5ec"/><rect x="0" y="0" width="400" height="270" fill="#eef3fa"/>
+<rect x="40" y="40" width="130" height="90" rx="8" fill="#0a3c78"/><rect x="50" y="50" width="110" height="62" rx="4" fill="#fff"/><rect x="58" y="60" width="60" height="8" rx="3" fill="#0a3c78"/><rect x="58" y="74" width="90" height="6" rx="3" fill="#c9d6e8"/><rect x="58" y="86" width="74" height="6" rx="3" fill="#c9d6e8"/><circle cx="140" cy="96" r="10" fill="#b42318"/><rect x="136" y="92" width="8" height="7" rx="1.5" fill="#fff"/><path d="M137.5 92v-2.5a2.5 2.5 0 0 1 5 0V92" stroke="#fff" stroke-width="1.6" fill="none"/><rect x="95" y="130" width="20" height="22" fill="#0a3c78"/><rect x="75" y="150" width="60" height="6" rx="3" fill="#0a3c78"/>
+<rect x="215" y="30" width="150" height="240" rx="6" fill="#0a3c78"/><rect x="227" y="42" width="126" height="228" rx="4" fill="#12508f"/><rect x="227" y="42" width="20" height="228" fill="#0e4580"/>
+<rect x="245" y="62" width="90" height="70" rx="6" fill="#0e4580"/><text x="290" y="104" text-anchor="middle" font-size="22" font-weight="700" fill="#fff" font-family="Aptos,Segoe UI,sans-serif">SALA</text>
+<circle cx="332" cy="170" r="7" fill="#f2c14e"/>
+<g transform="translate(300 178)"><path d="M-14 0v-14a14 14 0 0 1 28 0V0" stroke="#9aa7b8" stroke-width="6" fill="none"/><rect x="-24" y="-2" width="48" height="42" rx="7" fill="#00875a"/><rect x="-24" y="30" width="48" height="10" rx="0" fill="#006b47"/><rect x="-16" y="6" width="32" height="14" rx="3" fill="#fff"/><text x="0" y="17" text-anchor="middle" font-size="10" font-weight="700" fill="#0a3c78" font-family="Aptos,Segoe UI,sans-serif">? ? ? ?</text></g>
+<ellipse cx="290" cy="276" rx="90" ry="6" fill="#00000018"/>
+<g fill="#0a3c78"><circle cx="60" cy="210" r="14"/><path d="M40 270v-34a20 20 0 0 1 40 0v34z"/></g><rect x="75" y="235" width="34" height="24" rx="3" fill="#00875a" transform="rotate(-12 92 247)"/>
+</svg>`;
+
+const R={
+intro(){return`<div class="wrap"><div class="hero"><div><h1>Metodologías Activas en un entorno universitario</h1>
+<p class="narr">Es la última semana de febrero. Tu curso en CANVAS-UTEM aparece bloqueado: para publicarlo debes demostrar que tu propuesta de innovación es pedagógicamente coherente. Abre tres salas antes de que empiecen las clases en marzo.</p>
+<p class="lead"><b>Objetivo:</b> al terminar podrás seleccionar la metodología activa y las herramientas de CANVAS-UTEM más pertinentes para un problema real de tu aula.</p>
+<p>Analiza qué ocurre en cada sala y selecciona la metodología y herramientas de CANVAS más apropiadas para optimizar el aprendizaje de tus estudiantes. No hay cronómetro: avanza a tu ritmo.</p></div>${door}</div>
+<div class="box"><fieldset><legend>Antes de entrar: piensa en tu último semestre. ¿Cuántos estudiantes llegaron a clase habiendo revisado el material que subiste a CANVAS?</legend>
+${ACT.map((o,i)=>`<label class="opt"><input type="radio" name="act" id="act${i}" value="${i}" ${st.act===i?'checked':''}> ${o}</label>`).join('')}</fieldset>
+${st.act!=null?`<div class="fb good" role="status">${st.act===0?'¡Qué bien! Aun así, ¿la clase se usó para aplicar o para repetir el material?':st.act===3?'Saberlo ya es un primer paso: CANVAS puede mostrarte quién revisó el material.':'No eres el único.'} En muchas aulas de la UTEM, desde un Cálculo del plan común hasta un curso de Derecho, la clase termina siendo expositiva aunque el diseño quería ser activo. La metodología correcta, bien configurada en CANVAS, puede cambiar eso.</div><p><button id="go-s1">Entrar a la Sala 1</button></p>`:''}</div></div>`},
+s1(){const all=st.s1.every(c=>c.ok);return`<div class="wrap"><h2>Sala 1: Diagnóstico</h2>
+<p class="narr">Entras a la sala de profesores. Sobre la mesa hay seis tarjetas con problemas reales de cursos de la UTEM. El candado de la puerta pide una palabra de seis letras. Cada problema bien diagnosticado te entrega una letra.</p>
+<p>Elige, para cada tarjeta, la metodología activa que mejor responde a ese problema y pulsa Comprobar. Puedes abrir la mochila de pistas al final de la página.</p>
+<div class="grid">${S1.map((c,i)=>{const s=st.s1[i];return`<article class="card ${s.ok?'ok':''}" aria-labelledby="c1h${i}"><div class="row" style="justify-content:space-between"><span class="tag" id="c1h${i}">Tarjeta ${i+1} · ${esc(c.k)}</span>${s.ok?`<span class="letter" aria-label="Letra ${c.l}">${c.l}</span>`:''}</div><p style="margin:0">«${esc(c.p)}»</p>
+${s.ok?'':`<label for="s1v${i}">Metodología</label><select id="s1v${i}" data-i="${i}"><option value="">Elige una metodología</option>${M.map(m=>`<option ${s.v===m?'selected':''}>${esc(m)}</option>`).join('')}</select><button id="s1b${i}" data-i="${i}" class="chk1">Comprobar</button>`}${fbHtml(s.fb)}</article>`}).join('')}</div>
+<div class="box"><h3>Candado de la puerta</h3><p>Letras obtenidas: <b>${st.s1.map((s,i)=>s.ok?S1[i].l:'_').join(' ')}</b></p>
+${st.codeOk?`<div class="fb good" role="status"><strong>¡La puerta se abre!</strong>Diagnosticaste bien. Ahora debes llevar cada metodología al aula virtual.</div><p><button id="go-s2">Entrar a la Sala 2</button></p>`:`<label for="code">Escribe la palabra de seis letras</label><div class="row"><input type="text" id="code" maxlength="6" autocomplete="off" value="${esc(st.code)}" ${all?'':'disabled'} style="max-width:220px;text-transform:uppercase"><button id="chkcode" ${all?'':'disabled'}>Abrir</button></div>${all?'':'<p class="small">Resuelve las seis tarjetas para usar el candado.</p>'}${st.codeFb?`<div class="fb bad" role="status">${esc(st.codeFb)}</div>`:''}`}</div>${bag()}</div>`},
+s2(){const all=st.s2.every(p=>p.ok);return`<div class="wrap"><h2>Sala 2: Configuración CANVAS-UTEM</h2>
+<p class="narr">Llegas al laboratorio del aula virtual. Hay seis paneles apagados, uno por metodología. Un panel solo se enciende si su kit está completo, bien configurado y ordenado según las fases de la metodología.</p>
+<p>En cada panel, elige la herramienta de CANVAS-UTEM que corresponde a cada fase y pulsa Encender. Ojo: algunos kits traen una trampa de configuración.</p>
+<p><b>Paneles encendidos: ${st.s2.filter(p=>p.ok).length} de 6</b></p>
+<div class="grid">${S2.map((p,i)=>{const s=st.s2[i];const pool=shuffle(p.a.concat(p.x),i+3);return`<article class="card ${s.ok?'ok':''}"><span class="tag">${s.ok?'Panel encendido':'Panel apagado'} · ${esc(p.k)}</span><h3>${esc(p.m)}</h3>
+${s.ok?`<ol style="margin:0;padding-inline-start:20px">${p.a.map((a,j)=>`<li><b>${esc(p.ph[j])}:</b> ${esc(a)}</li>`).join('')}</ol>`:p.ph.map((ph,j)=>`<div class="phase"><label for="s2v${i}_${j}">${j+1}. ${esc(ph)}</label><select id="s2v${i}_${j}" data-i="${i}" data-j="${j}"><option value="">Elige una herramienta</option>${pool.map(o=>`<option ${s.v[j]===o?'selected':''}>${esc(o)}</option>`).join('')}</select></div>`).join('')+`<button id="s2b${i}" class="chk2" data-i="${i}">Encender panel</button>`}${fbHtml(s.fb)}</article>`}).join('')}</div>
+${all?`<div class="box"><div class="fb good" role="status"><strong>Tu aula virtual está configurada.</strong>Pero el semestre real trae restricciones… Abre la última puerta.</div><p><button id="go-s3">Entrar a la Sala 3</button></p></div>`:''}${bag()}</div>`},
+s3(){const all=st.s3.every(c=>c.ok[1]);return`<div class="wrap"><h2>Sala 3: Caso integral</h2>
+<p class="narr">Estás en la oficina de coordinación. Llegaron tres solicitudes de colegas que necesitan tu asesoría antes de marzo. Cada caso tiene condiciones de tiempo y de perfil estudiantil.</p>
+<p>Lee el caso completo. Primero elige la metodología; luego, la configuración que la hace posible con esas restricciones.</p>
+${S3.map((c,i)=>{const s=st.s3[i];return`<section class="box" aria-labelledby="c3h${i}"><h3 id="c3h${i}">${esc(c.t)} ${s.ok[1]?'<span class="tag">· Resuelto</span>':''}</h3><p>«${esc(c.q)}»</p>
+${c.d.map((d,j)=>j>s.step?'':`<fieldset style="margin-top:14px"><legend>Decisión ${j+1}: ${esc(d.q)}</legend>${d.o.map((o,k)=>`<label class="opt"><input type="radio" name="d${i}_${j}" id="d${i}_${j}_${k}" data-i="${i}" data-j="${j}" value="${k}" ${s.v[j]===k?'checked':''} ${s.ok[j]?'disabled':''}> ${esc(o)}</label>`).join('')}</fieldset>${s.ok[j]?'':`<button id="s3b${i}_${j}" class="chk3" data-i="${i}" data-j="${j}">Comprobar</button>`}${fbHtml(s.fb[j])}`).join('')}</section>`}).join('')}
+${all?`<div class="box"><div class="fb good" role="status"><strong>Asesoraste a tus tres colegas.</strong>Tu curso está listo para publicarse.</div><p><button id="go-fin">Publicar el curso</button></p></div>`:''}${bag()}</div>`},
+fin(){const rows=[];S1.forEach((c,i)=>rows.push(['Sala 1',c.k,c.a,st.s1[i].tries]));S2.forEach((p,i)=>rows.push(['Sala 2',p.k,'Kit de '+p.m,st.s2[i].tries]));S3.forEach((c,i)=>{rows.push(['Sala 3',c.t,c.d[0].o[c.d[0].a],st.s3[i].tries[0]]);rows.push(['Sala 3',c.t,c.d[1].o[c.d[1].a],st.s3[i].tries[1]])});
+return`<div class="wrap"><div class="box" style="background:var(--green);color:#fff;border:0"><h1 style="color:#fff">¡Lo lograste!</h1><p class="lead" style="margin:0">Tu curso en CANVAS-UTEM está publicado y tus colegas ya tienen su plan para marzo.</p></div>
+<h2>Resumen de tus decisiones</h2><p class="small">Intentos = número de comprobaciones hasta acertar. Más de 1 significa que usaste la consecuencia y la pista para corregir.</p>
+<div class="scroll"><table class="stack"><thead><tr><th>Sala</th><th>Caso</th><th>Decisión final</th><th>Intentos</th></tr></thead><tbody>${rows.map(r=>`<tr>${r.map(x=>`<td>${esc(x)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>
+<div class="box"><label for="transfer">Ahora piensa en tu propia asignatura. ¿Qué problema de aula quieres resolver, qué metodología activa elegirías y qué herramientas de CANVAS-UTEM usarías? Escríbelo en 3 a 5 líneas: será el punto de partida de tu propuesta de innovación pedagógica.</label>
+<textarea id="transfer">${esc(st.transfer)}</textarea>
+<div class="row" style="margin-top:10px"><button id="copy">Copiar resumen y respuesta</button><button id="restart" class="alt">Volver a jugar</button><span id="copied" class="small" role="status"></span></div></div>${bag()}</div>`}
+};
+function summaryText(){const L=['Escape room «Metodologías Activas en un entorno universitario»: resumen de decisiones',''];S1.forEach((c,i)=>L.push(`Sala 1 · ${c.k}: ${c.a} (${st.s1[i].tries} intento/s)`));S2.forEach((p,i)=>L.push(`Sala 2 · Kit ${p.m}: ${p.a.join(' → ')} (${st.s2[i].tries} intento/s)`));S3.forEach((c,i)=>L.push(`Sala 3 · ${c.t}: ${c.d[0].o[c.d[0].a]} / ${c.d[1].o[c.d[1].a]} (${st.s3[i].tries[0]}+${st.s3[i].tries[1]} intentos)`));L.push('','Mi propuesta para mi asignatura:',st.transfer||'(sin respuesta)');return L.join('\n')}
+
+function render(focusId){const idx=SCREENS.indexOf(st.screen);document.getElementById('steps').innerHTML=NAMES.map((n,i)=>`<li class="${i===idx?'on':i<idx?'done':''}" ${i===idx?'aria-current="step"':''}>${n}</li>`).join('');main.innerHTML=R[st.screen]();if(focusId){const e=document.getElementById(focusId);if(e)e.focus()}save()}
+function go(s){st.screen=s;render();main.focus();window.scrollTo(0,0);say(NAMES[SCREENS.indexOf(s)])}
+function save(){}
+hot?.snapshot(()=>st);
+
+main.addEventListener('change',e=>{const t=e.target;
+ if(t.name==='act'){st.act=+t.value;render(t.id);return}
+ if(t.id.startsWith('s1v')){st.s1[+t.dataset.i].v=t.value;return}
+ if(t.id.startsWith('s2v')){st.s2[+t.dataset.i].v[+t.dataset.j]=t.value;return}
+ if(t.name&&t.name.startsWith('d')&&t.dataset.j!=null){st.s3[+t.dataset.i].v[+t.dataset.j]=+t.value;return}
+});
+main.addEventListener('input',e=>{const t=e.target;if(t.id==='code')st.code=t.value;if(t.id==='transfer')st.transfer=t.value});
+main.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.id==='code'){e.preventDefault();document.getElementById('chkcode')?.click()}});
+main.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const id=b.id;
+ if(id==='go-s1')return go('s1');if(id==='go-s2')return go('s2');if(id==='go-s3')return go('s3');if(id==='go-fin')return go('fin');
+ if(id==='restart'){st=fresh();return go('intro')}
+ if(b.classList.contains('chk1')){const i=+b.dataset.i,c=S1[i],s=st.s1[i];if(!s.v){s.fb={good:false,c:'Aún no eliges una metodología.',h:'Usa el menú de la tarjeta.'};return render(b.id)}s.tries++;
+  if(s.v===c.a){s.ok=true;s.fb={good:true,t:c.ok+' Obtienes la letra '+c.l+'.'};render();say('Correcto. Letra '+c.l);const n=st.s1.findIndex(x=>!x.ok);document.getElementById(n<0?'code':'s1v'+n)?.focus()}
+  else{s.fb={good:false,c:c.bad[s.v]||('Aplicaste '+s.v+', pero esa metodología no ataca el problema central de este curso: el cambio no se notó en el aula.'),h:c.h};render(b.id);say('Incorrecto. Revisa la consecuencia y la pista.')}return}
+ if(id==='chkcode'){if(st.code.trim().toUpperCase()==='ACTIVA'){st.codeOk=true;st.codeFb='';render('go-s2');say('La puerta se abre')}else{st.codeFb='El candado no cede. Pista: ordena las letras según el número de las tarjetas, de la 1 a la 6.';render('code')}return}
+ if(b.classList.contains('chk2')){const i=+b.dataset.i,p=S2[i],s=st.s2[i];if(s.v.some(v=>!v)){s.fb={good:false,c:'El panel no enciende: hay fases sin herramienta.',h:'Elige una herramienta para cada una de las cuatro fases.'};return render(b.id)}s.tries++;
+  if(s.v.every((v,j)=>v===p.a[j])){s.ok=true;s.fb={good:true,t:'El kit de '+p.m+' está completo y bien ordenado.'};render();say('Panel encendido');const n=st.s2.findIndex(x=>!x.ok);document.getElementById(n<0?'go-s3':'s2v'+n+'_0')?.focus()}
+  else if(s.v.some(v=>p.x.includes(v))){s.fb={good:false,c:p.cx,h:p.h};render(b.id);say('El panel sigue apagado.')}
+  else{s.fb={good:false,c:'Elegiste las herramientas correctas, pero en otro orden: el curso partió por el final y los estudiantes se perdieron en las primeras semanas.',h:'Revisa las fases de la metodología en la mochila de pistas: ¿qué ocurre primero y qué ocurre al cierre?'};render(b.id);say('El panel sigue apagado.')}return}
+ if(b.classList.contains('chk3')){const i=+b.dataset.i,j=+b.dataset.j,d=S3[i].d[j],s=st.s3[i],v=s.v[j];if(v==null){s.fb[j]={good:false,c:'Aún no eliges una opción.',h:'Marca una de las alternativas.'};return render(b.id)}s.tries[j]++;
+  if(v===d.a){s.ok[j]=true;s.fb[j]={good:true,t:d.ok};if(j===0)s.step=1;render();say('Correcto');const f=j===0?document.getElementById(`d${i}_1_0`):(st.s3.every(c=>c.ok[1])?document.getElementById('go-fin'):document.getElementById(`d${st.s3.findIndex(c=>!c.ok[1])}_${st.s3[st.s3.findIndex(c=>!c.ok[1])].step}_0`));f?.focus()}
+  else{s.fb[j]={good:false,c:d.bad[v],h:d.h};render(b.id);say('Incorrecto. Revisa la consecuencia y la pista.')}return}
+ if(id==='copy'){navigator.clipboard.writeText(summaryText()).then(()=>document.getElementById('copied').textContent='Copiado. Pégalo en tu documento.',()=>document.getElementById('copied').textContent='No se pudo copiar. Selecciona el texto de la tabla y cópialo a mano.');return}
+});
+const start=d=>{st=(d&&d.screen&&d.s1&&d.s1.length===S1.length)?d:fresh();render()};
+hot?hot.ready(start):start(null);
+}
+</script>
+</body>
+</html>
